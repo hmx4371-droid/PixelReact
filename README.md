@@ -8,12 +8,12 @@
 
 ## 下载（Windows x64）
 
-到 [Releases](https://github.com/hmx4371-droid/pixelmend/releases/latest) 页下载，两个包内容一样：
+到 [Releases](https://github.com/hmx4371-droid/PixelReact/releases/latest) 页下载，两个包内容一样：
 
 | 文件 | 说明 |
 | --- | --- |
-| `像素修补台-Setup-0.1.0.exe` | 安装版，装完桌面和开始菜单会生成「像素修补台」快捷方式，双击即开（无地址栏的独立窗口） |
-| `像素修补台-便携版-0.1.0.exe` | 免安装单文件，双击即用，可放 U 盘 |
+| `PixelMend-Setup-0.1.0.exe` | 安装版，装完桌面和开始菜单会生成「像素修补台」快捷方式，双击即开（无地址栏的独立窗口） |
+| `PixelMend-Portable-0.1.0.exe` | 免安装单文件，双击即用，可放 U 盘 |
 
 > 没有做代码签名，Windows 首次运行可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。
 >
