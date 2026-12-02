@@ -1,0 +1,41 @@
+appId: com.pixelmend.desktop
+productName: 像素修补台
+copyright: Copyright © 2026
+
+directories:
+  output: dist-pkg
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+asar: true
+
+# 直接用已安装的 Electron 目录，跳过「解压到 tmp 再改名」那一步
+electronDist: node_modules/electron/dist
+
+win:
+  icon: build/icon.ico
+  executableName: PixelMend
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: 像素修补台-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: 像素修补台
+  installerLanguages: [zh_CN]
+  artifactName: 像素修补台-Setup-${version}.${ext}
+
+portable:
+  artifactName: 像素修补台-便携版-${version}.${ext}

@@ -1,0 +1,53 @@
+name: build-windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  win:
+    runs-on: windows-latest
+    env:
+      # 走 GitHub 官方源，避免国内镜像在境外 runner 上反而更慢
+      ELECTRON_MIRROR: https://github.com/electron/electron/releases/download/
+      ELECTRON_BUILDER_BINARIES_MIRROR: https://github.com/electron-userland/electron-builder-binaries/releases/download/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build installer
+        run: npm run dist:win
+
+      - name: Read version
+        id: meta
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: 像素修补台 v${{ steps.meta.outputs.version }}
+          body: |
+            像素修补台 ${{ steps.meta.outputs.version }}（Windows x64）
+
+            - `像素修补台-Setup-${{ steps.meta.outputs.version }}.exe`：安装版，装完桌面/开始菜单有快捷方式
+            - `像素修补台-便携版-${{ steps.meta.outputs.version }}.exe`：免安装，双击即用
+
+            未做代码签名，Windows 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。
+          files: dist-pkg/*.exe
+          fail_on_unmatched_files: true

@@ -1,0 +1,23 @@
+:root {
+  --bg: #efece5;
+  --panel: #ffffff;
+  --panel-soft: #faf8f3;
+  --line: #e3dfd4;
+  --line-strong: #c9c4b7;
+  --ink: #1b1a17;
+  --ink-2: #57544c;
+  --ink-3: #8b877c;
+  --accent: #c2410c;
+  --accent-ink: #9a3412;
+  --accent-soft: #fbeade;
+  --accent-line: #e8b394;
+  --danger: #b42318;
+  --ok: #3f6212;
+  --checker-a: #e9e5dc;
+  --checker-b: #f7f5ef;
+  --radius: 3px;
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Consolas, monospace;
+  --shadow-panel: 0 10px 30px rgba(27, 26, 23, 0.14), 0 1px 3px rgba(27, 26, 23, 0.1);
+}

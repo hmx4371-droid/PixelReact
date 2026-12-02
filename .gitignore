@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-win/
+release/
+release.old/
+.cache/
+.shots/
+*.local
+.DS_Store
+pkg/
+dist-pkg/
+.workbuddy/
