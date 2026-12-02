@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { get, set } from 'idb-keyval'
 import { CanvasStage } from './render/CanvasStage'
 import { ImportDialog } from './import/ImportDialog'
@@ -12,7 +12,6 @@ import { ToolRail } from './ui/ToolRail'
 import { TopBar } from './ui/TopBar'
 import { NewDocDialog } from './ui/NewDocDialog'
 import { ShortcutsDialog } from './ui/ShortcutsDialog'
-import { Button } from './ui/controls'
 
 const DRAFT_KEY = 'pixelmend:draft.v1'
 
@@ -36,12 +35,6 @@ export default function App() {
   const imageInputRef = useRef<HTMLInputElement>(null)
   const projectInputRef = useRef<HTMLInputElement>(null)
   const clipRef = useRef<Clip | null>(null)
-
-  const isBlank = useMemo(() => {
-    for (let i = 0; i < doc.data.length; i++) if (doc.data[i] !== 0) return false
-    return true
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc, rev])
 
   // 恢复草稿
   useEffect(() => {
@@ -231,6 +224,7 @@ export default function App() {
       if (key === 'g') st.setTool('bucket')
       if (key === 'l') st.setTool('line')
       if (key === 'r') st.setTool('rect')
+      if (key === 'c') st.setTool('ellipse')
       if (key === 'm') st.setTool('select')
       if (key === 'i') st.setTool('eyedropper')
       if (key === '[') st.setBrushSize(Math.max(1, st.brushSize - 1))
@@ -276,19 +270,7 @@ export default function App() {
 
       <div className="workbench">
         <ToolRail />
-        <CanvasStage>
-          {isBlank && !refCanvas ? (
-            <div className="start-hint" onPointerDown={(e) => e.stopPropagation()}>
-              <span>拖入 AI 生成的像素图，自动识别网格与配色</span>
-              <Button size="sm" variant="outline" onClick={() => imageInputRef.current?.click()}>
-                选择图片
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => setModal('new')}>
-                新建画布
-              </Button>
-            </div>
-          ) : null}
-        </CanvasStage>
+        <CanvasStage />
         <SidePanel />
       </div>
 

@@ -56,6 +56,57 @@ function lineTo(x0: number, y0: number, x1: number, y1: number, cb: (x: number, 
   }
 }
 
+/**
+ * 圆形/椭圆：以包围盒的内切椭圆为界，取「内部且四邻有外部」的格子作为 1px 轮廓。
+ * 用像素中心判定，偶数宽高时上下左右仍严格对称；比中点算法少一半特殊分支。
+ */
+function ellipseOutline(
+  doc: PixelDoc,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  size: number,
+  value: number,
+  symX: boolean,
+  symY: boolean,
+) {
+  const minX = Math.min(x0, x1)
+  const maxX = Math.max(x0, x1)
+  const minY = Math.min(y0, y1)
+  const maxY = Math.max(y0, y1)
+  const w = maxX - minX + 1
+  const h = maxY - minY + 1
+  // 圆心取包围盒的几何中心（格子的边为 0..w），像素中心在 x+0.5 处
+  const cx = minX + w / 2
+  const cy = minY + h / 2
+  const rx = w / 2
+  const ry = h / 2
+
+  const inside = (x: number, y: number) => {
+    if (x < minX || x > maxX || y < minY || y > maxY) return false
+    const nx = (x + 0.5 - cx) / rx
+    const ny = (y + 0.5 - cy) / ry
+    return nx * nx + ny * ny <= 1
+  }
+
+  // 退化成一个格子/一条线时直接铺满包围盒
+  if (maxX - minX < 1 || maxY - minY < 1) {
+    for (let y = minY; y <= maxY; y++) {
+      for (let x = minX; x <= maxX; x++) stamp(doc, x, y, size, value, symX, symY)
+    }
+    return
+  }
+
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      if (!inside(x, y)) continue
+      if (inside(x - 1, y) && inside(x + 1, y) && inside(x, y - 1) && inside(x, y + 1)) continue
+      stamp(doc, x, y, size, value, symX, symY)
+    }
+  }
+}
+
 function fillRect(doc: PixelDoc, x: number, y: number, w: number, h: number, value: number) {
   for (let yy = y; yy < y + h; yy++) {
     for (let xx = x; xx < x + w; xx++) put(doc, xx, yy, value)
@@ -105,7 +156,15 @@ function blitRect(doc: PixelDoc, data: Uint32Array, w: number, h: number, ox: nu
 type Drag =
   | { kind: 'pan'; startX: number; startY: number; panX: number; panY: number }
   | { kind: 'paint'; lastX: number; lastY: number; erase: boolean; value: number; size: number }
-  | { kind: 'shape'; tool: 'line' | 'rect'; startX: number; startY: number; base: Uint32Array; value: number; size: number }
+  | {
+      kind: 'shape'
+      tool: 'line' | 'rect' | 'ellipse'
+      startX: number
+      startY: number
+      base: Uint32Array
+      value: number
+      size: number
+    }
   | { kind: 'marquee'; startX: number; startY: number }
   | {
       kind: 'move'
@@ -285,7 +344,7 @@ export function CanvasStage({ children }: { children?: ReactNode }) {
       const x = Math.round((cursorCell.x - off) * zoom) + 0.5
       const y = Math.round((cursorCell.y - off) * zoom) + 0.5
       const s = Math.round(n * zoom)
-      if (tool === 'pencil' || tool === 'bucket' || tool === 'line' || tool === 'rect') {
+      if (tool === 'pencil' || tool === 'bucket' || tool === 'line' || tool === 'rect' || tool === 'ellipse') {
         const c = parseHex(color)
         if (c) {
           ctx.fillStyle = `rgba(${c.r},${c.g},${c.b},0.32)`
@@ -356,10 +415,10 @@ export function CanvasStage({ children }: { children?: ReactNode }) {
       return
     }
 
-    if (tool === 'line' || tool === 'rect') {
+    if (tool === 'line' || tool === 'rect' || tool === 'ellipse') {
       const c = parseHex(color)
       if (!c) return
-      history.begin(doc, tool === 'line' ? '直线' : '矩形')
+      history.begin(doc, tool === 'line' ? '直线' : tool === 'rect' ? '矩形' : '圆形')
       drag.current = {
         kind: 'shape',
         tool,
@@ -432,6 +491,8 @@ export function CanvasStage({ children }: { children?: ReactNode }) {
       doc.data.set(d.base)
       if (d.tool === 'line') {
         lineTo(d.startX, d.startY, cell.x, cell.y, (x, y) => stamp(doc, x, y, d.size, d.value, symmetryX, symmetryY))
+      } else if (d.tool === 'ellipse') {
+        ellipseOutline(doc, d.startX, d.startY, cell.x, cell.y, d.size, d.value, symmetryX, symmetryY)
       } else {
         const x0 = Math.min(d.startX, cell.x)
         const y0 = Math.min(d.startY, cell.y)

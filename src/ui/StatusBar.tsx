@@ -6,6 +6,7 @@ const LABELS: Record<string, string> = {
   bucket: '油漆桶',
   line: '直线',
   rect: '矩形',
+  ellipse: '圆形',
   select: '选区',
   eyedropper: '取色器',
 }

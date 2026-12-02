@@ -6,6 +6,7 @@ const ROWS: [string, string][] = [
   ['G', '油漆桶'],
   ['L', '直线'],
   ['R', '矩形'],
+  ['C', '圆形'],
   ['M', '选区'],
   ['I / Alt', '取色器'],
   ['[ ]', '笔头大小'],
@@ -36,6 +37,9 @@ export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
             所有处理都在本地完成，关掉页面之前会自动保存草稿。
           </span>
           <span style={{ flex: 1 }} />
+          <span style={{ fontSize: 10, color: 'var(--ink-3)', fontFamily: 'var(--mono)', opacity: 0.7 }}>
+            TrulyYes 制作
+          </span>
         </>
       }
     >

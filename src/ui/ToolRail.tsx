@@ -7,6 +7,7 @@ const TOOLS: { id: ToolId; icon: IconName; label: string; key: string }[] = [
   { id: 'bucket', icon: 'bucket', label: '油漆桶', key: 'G' },
   { id: 'line', icon: 'line', label: '直线', key: 'L' },
   { id: 'rect', icon: 'rect', label: '矩形', key: 'R' },
+  { id: 'ellipse', icon: 'circle', label: '圆形', key: 'C' },
   { id: 'select', icon: 'select', label: '选区', key: 'M' },
   { id: 'eyedropper', icon: 'eyedropper', label: '取色器', key: 'I' },
 ]

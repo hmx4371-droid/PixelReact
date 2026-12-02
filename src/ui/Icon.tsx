@@ -6,6 +6,7 @@ export type IconName =
   | 'bucket'
   | 'line'
   | 'rect'
+  | 'circle'
   | 'select'
   | 'eyedropper'
   | 'undo'
@@ -57,6 +58,7 @@ const paths: Record<IconName, ReactNode> = {
     </>
   ),
   rect: <rect x="2.6" y="3.4" width="10.8" height="9.2" rx="0.6" />,
+  circle: <circle cx="8" cy="8" r="5.3" />,
   select: (
     <>
       <path d="M3 5.4V3h2.4M10.6 3H13v2.4M13 10.6V13h-2.4M5.4 13H3v-2.4" />

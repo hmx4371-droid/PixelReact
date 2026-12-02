@@ -3,7 +3,7 @@ import { createDoc, cloneDoc, type PixelDoc } from '../core/doc'
 import { History } from '../core/history'
 import type { RGB } from '../core/color'
 
-export type ToolId = 'pencil' | 'eraser' | 'bucket' | 'line' | 'rect' | 'select' | 'eyedropper'
+export type ToolId = 'pencil' | 'eraser' | 'bucket' | 'line' | 'rect' | 'ellipse' | 'select' | 'eyedropper'
 
 export type ModalKind = 'import' | 'export' | 'new' | 'shortcuts' | null
 

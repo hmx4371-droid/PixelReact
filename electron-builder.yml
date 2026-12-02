@@ -3,7 +3,7 @@ productName: 像素修补台
 copyright: Copyright © 2026
 
 directories:
-  output: dist-pkg
+  output: dist-app
   buildResources: build
 
 files:
@@ -24,7 +24,7 @@ win:
       arch: [x64]
     - target: portable
       arch: [x64]
-  artifactName: 像素修补台-${version}-${arch}.${ext}
+  artifactName: PixelMend-${version}-${arch}.${ext}
 
 nsis:
   oneClick: false
@@ -35,7 +35,7 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: 像素修补台
   installerLanguages: [zh_CN]
-  artifactName: 像素修补台-Setup-${version}.${ext}
+  artifactName: PixelMend-Setup-${version}.${ext}
 
 portable:
-  artifactName: 像素修补台-便携版-${version}.${ext}
+  artifactName: PixelMend-Portable-${version}.${ext}

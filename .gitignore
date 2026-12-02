@@ -10,3 +10,4 @@ release.old/
 pkg/
 dist-pkg/
 .workbuddy/
+dist-app/
