@@ -4,6 +4,8 @@
 
 纯前端（Web 版）或独立桌面程序（Windows），图片只在本机处理，不会上传。
 
+![界面截图](docs/screenshot.png)
+
 ## 下载（Windows x64）
 
 到 [Releases](https://github.com/hmx4371-droid/pixelmend/releases/latest) 页下载，两个包内容一样：
@@ -46,6 +48,8 @@ npm run dev        # http://localhost:5183
 4. **裁剪**：勾「裁到内容边界」去掉四周的空透明格。右侧红框就是最终输出的边界。
 
 合并阈值：噪声多的图用 2–3；本身带渐变的图别超过 1.5，否则渐变会被压成几块。
+
+![导入面板](docs/import.png)
 
 实测两张 768×768 的 AI 出图都是 48 × 48 格、格宽 16px、偏移 0，自动选出 16 色与 32 色，单格平均色差 2.5 / 3.0，最大 8.4 / 11.5。
 
